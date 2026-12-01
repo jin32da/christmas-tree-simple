@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070a0b">
+<meta name="description" content="나만의 3D 크리스마스 트리를 꾸미고 캐롤과 함께 따뜻한 쪽지 카드를 공유해 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="크리스마스 트리 · 쪽지 카드">
+<meta property="og:description" content="나만의 3D 크리스마스 트리를 꾸미고 캐롤과 함께 따뜻한 쪽지 카드를 공유해 보세요.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="크리스마스 트리 · 쪽지 카드">
+<meta name="twitter:description" content="나만의 3D 크리스마스 트리를 꾸미고 캐롤과 함께 따뜻한 쪽지 카드를 공유해 보세요.">
+<!-- 썸네일 이미지(예: og.png, 1200x630)를 추가하면 아래 메타 태그의 주석을 해제하세요.
+<meta property="og:image" content="/og.png">
+<meta name="twitter:card" content="summary_large_image">
+-->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1314'/%3E%3Cpath d='M32 10l2.4 5.2 5.6.6-4.2 3.8 1.2 5.4-5-2.8-5 2.8 1.2-5.4-4.2-3.8 5.6-.6z' fill='%23ffd480'/%3E%3Cpath d='M32 21L19 36h6l-8 11h11v7h8v-7h11l-8-11h6z' fill='%232e7d52'/%3E%3Ccircle cx='28' cy='35' r='2.1' fill='%23ffc978'/%3E%3Ccircle cx='37' cy='41' r='2.1' fill='%23e86a58'/%3E%3Ccircle cx='26' cy='43' r='2.1' fill='%23ffe9b0'/%3E%3C/svg%3E">
+<title>크리스마스 트리</title>
+<!-- Supabase 설정은 js/config.js 또는 window.__SUPABASE_CONFIG__ 로 주입합니다. -->
+<script src="js/config.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app"></div>
+
+<div class="hud">
+  <div class="brand">
+    <div class="t1"><span class="dot"></span>크리스마스 트리</div>
+    <div class="t2">Merry Christmas &middot; 3D Tree</div>
+  </div>
+
+  <button class="carols-toggle" id="carols-toggle" type="button"
+          aria-controls="carols" aria-expanded="false" aria-label="캐롤 플레이어 열기"
+          title="캐롤 플레이어 (M)">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+      <path d="M7.5 17.4V6.2l9-2v11.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="5.5" cy="17.7" rx="2.9" ry="2.2" transform="rotate(-24 5.5 17.7)" fill="currentColor"/>
+      <ellipse cx="14.5" cy="15.5" rx="2.9" ry="2.2" transform="rotate(-24 14.5 15.5)" fill="currentColor"/>
+    </svg>
+    <span class="note-dot" aria-hidden="true"></span>
+  </button>
+
+  <button class="note-toggle" id="note-toggle" type="button"
+          aria-controls="note-composer" aria-expanded="false" aria-label="쪽지 쓰기 열기"
+          title="쪽지 쓰기 · 공유">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+      <rect x="2.9" y="5.4" width="18.2" height="13.2" rx="2.3"
+            fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M4.3 7.1 12 12.7l7.7-5.6" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="draft-dot" aria-hidden="true"></span>
+  </button>
+
+  <button class="dock-toggle" id="dock-toggle" type="button"
+          aria-controls="dock" aria-expanded="false" aria-label="트리 꾸미기 열기"
+          title="트리 꾸미기 설정">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+      <path d="M12 15.05a3.05 3.05 0 1 0 0-6.1 3.05 3.05 0 0 0 0 6.1z"
+            fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M19.05 13.62l1.24.94c.28.21.35.6.16.89l-1.16 2c-.19.29-.56.39-.87.24l-1.45-.63a7.5 7.5 0 0 1-1.52.88l-.19 1.55c-.04.35-.35.61-.7.61h-2.32c-.35 0-.66-.26-.7-.61l-.19-1.55a7.5 7.5 0 0 1-1.52-.88l-1.45.63c-.31.15-.68.05-.87-.24l-1.16-2c-.19-.29-.12-.68.16-.89l1.24-.94a7.7 7.7 0 0 1 0-1.76l-1.24-.94c-.28-.21-.35-.6-.16-.89l1.16-2c.19-.29.56-.39.87-.24l1.45.63a7.5 7.5 0 0 1 1.52-.88l.19-1.55c.04-.35.35-.61.7-.61h2.32c.35 0 .66.26.7.61l.19 1.55c.55.23 1.06.53 1.52.88l1.45-.63c.31-.15.68-.05.87.24l1.16 2c.19.29.12.68-.16.89l-1.24.94c.09.58.09 1.18 0 1.76z"
+            fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <section class="carols" id="carols" aria-label="캐롤 플레이어" aria-hidden="true">
+    <div class="cr-top">
+      <span class="cr-eyebrow"><span class="pulse"></span>캐롤 플레이어</span>
+      <span class="cr-meter">3/4 &middot; &#9833;72</span>
+    </div>
+    <div class="cr-title">1/7 &middot; Silent Night</div>
+    <div class="cr-sub">고요한 밤 거룩한 밤</div>
+    <div class="cr-bar"><div class="cr-fill"></div></div>
+    <div class="cr-row">
+      <button type="button" class="cr-btn cr-prev" aria-label="이전 곡" title="이전 곡">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.2v13.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M18 5.9c0-.75-.86-1.18-1.45-.74l-7 5.2c-.5.37-.5 1.13 0 1.5l7 5.2c.6.44 1.45.01 1.45-.74z" fill="currentColor"/></svg>
+      </button>
+      <button type="button" class="cr-btn cr-play" aria-label="재생" aria-pressed="false" title="재생/일시정지 (M)">
+        <span class="cr-play-icon"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M7 4.6c0-.9 1-1.4 1.7-.9l10 7.4c.6.5.6 1.4 0 1.8l-10 7.4c-.7.5-1.7 0-1.7-.9z" fill="currentColor"/></svg></span>
+      </button>
+      <button type="button" class="cr-btn cr-next" aria-label="다음 곡" title="다음 곡">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M16 5.2v13.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M6 5.9c0-.75.86-1.18 1.45-.74l7 5.2c.5.37.5 1.13 0 1.5l-7 5.2c-.6.44-1.45.01-1.45-.74z" fill="currentColor"/></svg>
+      </button>
+      <div class="cr-vol">
+        <span class="spk" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13"><path d="M4 9.4h3.2L11.6 6v12L7.2 14.6H4z" fill="currentColor"/><path d="M14.6 9.2c1 .9 1.6 2.1 1.6 3.5s-.6 2.6-1.6 3.5" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M17.4 6.6c1.6 1.5 2.5 3.6 2.5 5.9s-.9 4.4-2.5 5.9" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".65"/></svg></span>
+        <input type="range" min="0" max="100" value="70" aria-label="볼륨" title="볼륨">
+        <span class="cr-vol-v">70</span>
+      </div>
+    </div>
+    <div class="cr-list" role="group" aria-label="캐롤 7곡"></div>
+    <div class="cr-hint2"><kbd>M</kbd> 재생 &middot; 일시정지 &middot; 7곡 자동 순환</div>
+  </section>
+
+  <section class="dock" id="dock" aria-label="트리 꾸미기" aria-hidden="true">
+    <div class="row">
+      <span class="lab">점등</span>
+      <div class="seg" id="patterns">
+        <button type="button" data-pattern="steady" class="active">상시</button>
+        <button type="button" data-pattern="twinkle">반짝임</button>
+        <button type="button" data-pattern="wave">파도</button>
+        <button type="button" data-pattern="off">끄기</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="lab">색상</span>
+      <div class="seg" id="colors">
+        <button type="button" data-color="warm" class="active">웜화이트</button>
+        <button type="button" data-color="ice">아이스</button>
+        <button type="button" data-color="redgold">레드·골드</button>
+        <button type="button" data-color="multi">멀티컬러</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="lab">장식 <kbd>T</kbd></span>
+      <div class="seg" id="styles">
+        <button type="button" data-style="classic" class="active">클래식</button>
+        <button type="button" data-style="snow">스노우</button>
+        <button type="button" data-style="rosegold">로즈골드</button>
+        <button type="button" data-style="black">모던 블랙</button>
+      </div>
+    </div>
+    <div class="row">
+      <div class="toggles" id="toggles">
+        <button type="button" data-toggle="snow" class="on">눈 <kbd>S</kbd></button>
+        <button type="button" data-toggle="snowcover" class="on">적설 <kbd>F</kbd></button>
+        <button type="button" data-toggle="ornaments" class="on">오너먼트 <kbd>O</kbd></button>
+        <button type="button" data-toggle="gifts" class="on">선물 <kbd>G</kbd></button>
+        <button type="button" data-toggle="wind">바람 <kbd>W</kbd></button>
+        <button type="button" data-toggle="spin">자동 회전 <kbd>R</kbd></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="hint">드래그 회전 &middot; 휠&middot;핀치 확대 &middot; 우측 상단 봉투로 쪽지 &middot; 톱니바퀴로 꾸미기 &middot; C 색상 &middot; P 패턴 &middot; M 캐롤</div>
+</div>
+
+<!-- ===================== 쪽지 작성 창 (16단계: 계정 · 새 카드/내 카드) ===================== -->
+<section class="note-composer" id="note-composer" role="dialog" aria-modal="false"
+         aria-labelledby="nc-title" aria-hidden="true">
+  <div class="nc-head">
+    <div>
+      <div class="nc-eyebrow">Christmas Note</div>
+      <h2 class="nc-title" id="nc-title">쪽지 쓰기</h2>
+    </div>
+    <button class="nc-close" id="note-close" type="button" aria-label="쪽지 창 닫기">
+      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="nc-account" id="nc-account">
+    <span class="nc-acc-dot" aria-hidden="true"></span>
+    <span class="nc-acc-who" id="nc-who">로그인 전</span>
+    <button class="nc-acc-btn" id="nc-login" type="button">로그인</button>
+    <button class="nc-acc-btn" id="nc-logout" type="button" hidden>로그아웃</button>
+  </div>
+
+  <div class="nc-tabs" role="tablist" aria-label="쪽지 창">
+    <button class="nc-tab is-active" id="nc-tab-write" type="button" role="tab"
+            aria-selected="true" aria-controls="nc-panel-write">새 카드</button>
+    <button class="nc-tab" id="nc-tab-mine" type="button" role="tab"
+            aria-selected="false" aria-controls="nc-panel-mine">내 카드</button>
+  </div>
+
+  <div class="nc-panel" id="nc-panel-write" role="tabpanel" aria-labelledby="nc-tab-write">
+    <div class="nc-field">
+      <label for="note-to">받는 분 <span>To</span></label>
+      <input id="note-to" type="text" maxlength="40" autocomplete="off" spellcheck="false"
+             placeholder="예: 우리 가족">
+    </div>
+    <div class="nc-field">
+      <label for="note-from">보낸 분 <span>From</span></label>
+      <input id="note-from" type="text" maxlength="40" autocomplete="off" spellcheck="false"
+             placeholder="예: 산타">
+    </div>
+    <div class="nc-field">
+      <label for="note-msg">쪽지 내용 <span id="note-count">0 / 1200자</span></label>
+      <textarea id="note-msg" rows="6" maxlength="1200"
+                placeholder="메리 크리스마스!&#10;지금 이 트리에 마음을 한 줄 남겨 보세요."></textarea>
+      <div class="nc-warn" id="nc-warn" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="nc-actions">
+      <button class="nc-btn" id="note-preview" type="button">미리보기</button>
+      <button class="nc-btn nc-primary pull" id="note-share" type="button">공유 링크 만들기</button>
+    </div>
+
+    <div class="nc-link" id="note-link-wrap">
+      <label for="note-link">공유 링크</label>
+      <div class="nc-link-row">
+        <input id="note-link" type="text" readonly aria-label="공유 링크">
+        <button class="nc-copy" id="note-copy" type="button">복사</button>
+      </div>
+      <div class="nc-note" id="note-link-note">링크를 받은 사람은 이 트리 모습과 쪽지를 그대로 보게 됩니다.</div>
+    </div>
+
+    <div class="nc-note nc-cloud-note" id="nc-cloud-note"></div>
+  </div>
+
+  <div class="nc-panel" id="nc-panel-mine" role="tabpanel" aria-labelledby="nc-tab-mine" hidden>
+    <div class="nc-mine-status" id="nc-mine-status" hidden></div>
+    <div class="nc-mine" id="nc-mine-list"></div>
+    <div class="nc-mine-empty" id="nc-mine-empty" hidden>아직 만든 카드가 없어요.<br>새 카드에서 첫 쪽지를 만들어 보세요.</div>
+  </div>
+</section>
+
+<!-- ===================== 받는 사람 카드 ===================== -->
+<div class="card-view" id="card-view" aria-hidden="true">
+  <article class="xcard" id="xcard" aria-label="크리스마스 쪽지 카드">
+    <span class="xc-corner tl" aria-hidden="true"></span>
+    <span class="xc-corner tr" aria-hidden="true"></span>
+    <span class="xc-corner bl" aria-hidden="true"></span>
+    <span class="xc-corner br" aria-hidden="true"></span>
+
+    <button class="xc-fold" id="card-fold" type="button" aria-label="카드 접기" title="카드 접기">
+      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+        <path d="M6 14.5l6-5.5 6 5.5" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    <button class="xc-back" id="card-back" type="button">
+      <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+        <path d="M14 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.9"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      편집으로 돌아가기
+    </button>
+
+    <header class="xc-head">
+      <div class="xc-eyebrow"><span class="xc-line"></span><span>Christmas Letter</span><span class="xc-line"></span></div>
+      <div class="xc-to">
+        <span class="xc-lbl">To.</span>
+        <span class="xc-who" id="card-to">받는 분</span>
+      </div>
+      <div class="xc-rule" aria-hidden="true"></div>
+    </header>
+
+    <div class="xc-scroll" id="card-scroll" tabindex="0" role="region" aria-label="쪽지 내용">
+      <p class="xc-body" id="card-body"></p>
+      <div class="xc-sign">
+        <span class="xc-lbl">From.</span>
+        <span class="xc-who xc-who-sm" id="card-from">보낸 분</span>
+      </div>
+      <div class="xc-tail" aria-hidden="true">&#10022; &#10022; &#10022;</div>
+    </div>
+
+    <div class="xc-progress" aria-hidden="true"><span id="card-progress-bar"></span></div>
+
+    <p class="xc-caution" id="card-caution"></p>
+
+    <footer class="xc-foot">
+      <button class="xc-btn" id="card-scroll-toggle" type="button" aria-pressed="true" aria-label="쪽지 자동 스크롤" title="쪽지 자동 스크롤">
+        <span class="xc-ico" id="card-scroll-ico" aria-hidden="true"></span>
+        <span class="xc-btn-t" id="card-scroll-label">자동 스크롤</span>
+      </button>
+      <button class="xc-btn" id="card-carol" type="button" aria-pressed="false" aria-label="캐롤 켜기" title="캐롤 재생">
+        <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+          <path d="M9 16.6V7.1l8-1.8v9.5" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="7.2" cy="17" r="2.2" fill="currentColor"/>
+          <circle cx="15.2" cy="15.4" r="2.2" fill="currentColor"/>
+        </svg>
+        <span class="xc-btn-t" id="card-carol-label">캐롤</span>
+      </button>
+      <button class="xc-btn xc-report" id="card-report" type="button" title="이 카드 신고" hidden>신고</button>
+      <button class="xc-btn xc-primary" id="card-edit" type="button">나도 트리 만들기</button>
+    </footer>
+  </article>
+
+  <button class="xc-reopen" id="card-reopen" type="button">
+    <span class="xc-reopen-dot" aria-hidden="true"></span>카드 펼치기
+  </button>
+</div>
+
+<div id="loader">
+  <div class="ring"></div>
+  <div class="lt">장식을 다는 중</div>
+</div>
+
+<!-- ===================== 로그인 (이메일 6자리 코드) ===================== -->
+<div class="modal" id="auth-modal" role="dialog" aria-modal="true"
+     aria-labelledby="auth-title" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <div class="modal-eyebrow">Writer Sign-in</div>
+        <h2 class="modal-title" id="auth-title">이메일로 로그인</h2>
+      </div>
+      <button class="modal-x" id="auth-close" type="button" aria-label="로그인 창 닫기">&times;</button>
+    </div>
+    <p class="modal-desc" id="auth-desc">공유 링크를 만들 때 한 번만 확인해요. 비밀번호는 없고 6자리 코드를 메일로 보내 드립니다.</p>
+
+    <div id="auth-step-email">
+      <div class="modal-field">
+        <label for="auth-email">이메일</label>
+        <input id="auth-email" type="email" inputmode="email" autocomplete="email"
+               spellcheck="false" placeholder="you@example.com">
+      </div>
+      <div class="modal-err" id="auth-email-err" role="alert"></div>
+      <button class="modal-primary" id="auth-send" type="button">인증 코드 받기</button>
+      <p class="modal-hint">일회용 메일 주소는 쓸 수 없어요. 받는 분에게 이 이메일은 보이지 않습니다.</p>
+    </div>
+
+    <div id="auth-step-code" hidden>
+      <div class="modal-field">
+        <label for="auth-code">인증 코드 6자리</label>
+        <input class="modal-code" id="auth-code" type="text" inputmode="numeric"
+               autocomplete="one-time-code" maxlength="6" placeholder="123456">
+      </div>
+      <p class="modal-hint" id="auth-code-sent"></p>
+      <div class="modal-err" id="auth-code-err" role="alert"></div>
+      <button class="modal-primary" id="auth-verify" type="button">확인</button>
+      <button class="modal-ghost" id="auth-resend" type="button">다시 보내기</button>
+      <button class="modal-ghost" id="auth-back" type="button">이메일 다시 입력</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 신고 ===================== -->
+<div class="modal" id="report-modal" role="dialog" aria-modal="true"
+     aria-labelledby="report-title" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <div class="modal-eyebrow">Report</div>
+        <h2 class="modal-title" id="report-title">이 카드 신고하기</h2>
+      </div>
+      <button class="modal-x" id="report-close" type="button" aria-label="신고 창 닫기">&times;</button>
+    </div>
+    <p class="modal-desc">신고는 익명으로 접수되고, 같은 카드에 3건이 모이면 자동으로 가려집니다. <span id="report-card-id"></span></p>
+    <div class="modal-reasons" id="report-reasons">
+      <label><input type="radio" name="report-reason" value="spam_phishing" checked> 스미싱&middot;사칭 (링크&middot;계좌&middot;금전 요구)</label>
+      <label><input type="radio" name="report-reason" value="abuse"> 욕설&middot;비방</label>
+      <label><input type="radio" name="report-reason" value="other"> 기타</label>
+    </div>
+    <div class="modal-field">
+      <label for="report-detail">자세한 내용 (선택, 300자)</label>
+      <textarea id="report-detail" maxlength="300" placeholder="예: 계좌로 돈을 보내라고 합니다."></textarea>
+    </div>
+    <div class="modal-err" id="report-err" role="alert"></div>
+    <button class="modal-primary" id="report-submit" type="button">신고하기</button>
+    <button class="modal-ghost" id="report-cancel" type="button">취소</button>
+  </div>
+</div>
+
+<!-- ===================== 볼 수 없는 카드 ===================== -->
+<div class="id-error" id="id-error" role="alertdialog" aria-modal="true" aria-labelledby="id-error-title" aria-describedby="id-error-text" aria-hidden="true">
+  <div class="id-error-card">
+    <div class="ie-icon" aria-hidden="true">🎄</div>
+    <h2 id="id-error-title">볼 수 없는 카드입니다</h2>
+    <p id="id-error-text">삭제되었거나 신고로 가려진 카드입니다.</p>
+    <button id="id-error-cta" type="button">나도 트리 만들기</button>
+  </div>
+</div>
+
+<div class="cloud-toast" id="cloud-toast" role="status" aria-live="polite"></div>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script src="js/textures.js"></script>
+<script src="js/props.js"></script>
+<script src="js/tree.js"></script>
+<script src="js/lights.js"></script>
+<script src="js/ornaments.js"></script>
+<script src="js/ribbons.js"></script>
+<script src="js/sweet_tex.js"></script>
+<script src="js/sweets.js"></script>
+<script src="js/ground.js"></script>
+<script src="js/snow.js"></script>
+<script src="js/carols.js"></script>
+<script src="js/app.js"></script>
+<script src="js/card.js"></script>
+<script src="js/supa.js"></script>
+<script src="js/cloud.js"></script>
+</body>
+</html>
